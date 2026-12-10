@@ -20,6 +20,10 @@ The public-project exploration section credits the original projects. Portfolio 
 | `styles.css` | Colors, typography, spacing, and mobile layout |
 | `script.js` | Project filters and footer year |
 | `assets/favicon.svg` | Browser icon |
+| `business-professionalism/index.html` | Business Professionalism ePortfolio. Each section is marked with a comment. |
+| `business-professionalism/eportfolio.css` | Layout for that page only |
+
+The ePortfolio is a static page at `/business-professionalism/`. It uses the same header, type, and colours as the home page. There is no build step: edit the HTML directly. Finished biographical wording is in the Biographical section. Peer Evaluation, the five Reflective Learning posts, and the open part of Professional Development are marked “Coming soon.” Replace those notes in place when the posts are ready.
 
 There is no build step, package install, backend, API key, or analytics. The site uses Google Fonts with local system-font fallbacks. All content and project links remain available without JavaScript; JavaScript adds the project filters.
 
@@ -29,7 +33,7 @@ There is no build step, package install, backend, API key, or analytics. The sit
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8765/.
+Open http://127.0.0.1:8765/. The ePortfolio is at http://127.0.0.1:8765/business-professionalism/.
 
 ## Publish updates
 
