@@ -1678,9 +1678,12 @@ details p {
   }
 
   .site-header {
-    height:76px;
+    height:auto;
+    min-height:76px;
     flex-wrap:wrap;
-    column-gap:10px
+    column-gap:10px;
+    row-gap:8px;
+    padding-block:16px
   }
 
   .wordmark {

@@ -1,0 +1,142 @@
+/* Business Professionalism ePortfolio. Shared chrome lives in ../styles.css. */
+
+.portfolio-intro {
+  padding: 72px 0 28px;
+}
+
+.portfolio-intro .eyebrow {
+  margin-bottom: 16px;
+}
+
+.portfolio-intro h1 {
+  max-width: 16em;
+  font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.title-name {
+  white-space: nowrap;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.section-nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--blue);
+}
+
+.portfolio-section {
+  padding: 48px 0 56px;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-section .eyebrow {
+  margin-bottom: 12px;
+}
+
+.portfolio-section h3 {
+  margin-top: 40px;
+  font-size: 22px;
+  letter-spacing: -.03em;
+}
+
+.bio,
+.prose {
+  max-width: 68ch;
+}
+
+.bio {
+  margin-top: 22px;
+  padding-left: 18px;
+  border-left: 3px solid var(--blue);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.prose {
+  margin-top: 18px;
+}
+
+.prose p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.prose p + p {
+  margin-top: 1.15em;
+}
+
+.coming-soon {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-list {
+  list-style: none;
+  max-width: 680px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.post-list li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-list .coming-soon {
+  margin: 0;
+}
+
+.post-number {
+  flex: none;
+  min-width: 1.6em;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 600px) {
+  .portfolio-intro {
+    padding: 40px 0 22px;
+  }
+
+  .portfolio-intro h1 {
+    font-size: clamp(30px, 8.2vw, 38px);
+  }
+
+  .section-nav {
+    gap: 8px 18px;
+    font-size: 13px;
+  }
+
+  .portfolio-section {
+    padding: 36px 0 40px;
+  }
+
+  .bio {
+    font-size: 16px;
+    padding-left: 14px;
+  }
+
+  .prose p {
+    font-size: 16px;
+  }
+
+  .portfolio-section h3 {
+    font-size: 20px;
+  }
+}
