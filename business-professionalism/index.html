@@ -381,6 +381,7 @@ h2, h3, h4 { letter-spacing: -.026em; }
 .bar nav a { color: white; padding: .6rem 0; font-weight: 650; font-size: .91rem; white-space: nowrap; }
 .bar nav a:hover, .bar nav a[aria-current="location"] { color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: .4em; }
 @supports selector(:target-current) {
+  .bar nav:has(a:target-current) a[aria-current="location"]:not(:target-current):not(:hover):not(:focus-visible) { color: #fff; text-decoration: none; }
   .bar nav a:target-current { color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: .4em; }
 }
 .hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(51rem, max(39rem, 83svh)); padding-block: clamp(4rem,8vw,7.5rem); overflow: hidden; background: #101720; }
@@ -765,7 +766,7 @@ footer { background: #000; }
         target.open = true;
         target.scrollIntoView({block: "start"});
       }
-      const section = target && (target.closest("section, footer") || target);
+      const section = target && sectionTargets.find((section) => section === target || section.contains(target));
       markCurrent(section ? section.id : "");
     }
     function openLinkedDisclosure(event) {
@@ -783,9 +784,22 @@ footer { background: #000; }
         const marker = activeNav.querySelector("a:target-current");
         if (marker) markCurrent(marker.hash.slice(1));
       }
-      document.addEventListener("scrollend", syncMarker);
-      mobileMenu.addEventListener("toggle", syncMarker);
-      window.addEventListener("load", syncMarker);
+      let syncQueued = false;
+      function afterLayout() {
+        if (syncQueued) return;
+        syncQueued = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          syncQueued = false;
+          syncMarker();
+        }));
+      }
+      document.addEventListener("scroll", afterLayout, {passive: true});
+      document.addEventListener("scrollend", afterLayout);
+      mobileMenu.addEventListener("toggle", afterLayout);
+      window.addEventListener("hashchange", afterLayout);
+      window.addEventListener("resize", afterLayout);
+      window.addEventListener("load", afterLayout);
+      afterLayout();
     } else if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(() => {
         const readingLine = document.querySelector(".topnav").offsetHeight + 16;
